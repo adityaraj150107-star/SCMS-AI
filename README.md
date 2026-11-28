@@ -3,19 +3,21 @@
 # 🎓 SCMS-AI
 ### Smart College Management System
 
-**A role-based college management platform with an AI assistant, academic workflows, and a modern web interface.**
+**A role-based college management platform with a Flask web UI, FastAPI REST API, SQLite database, academic workflows, and an AI chat assistant.**
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Flask-Web_UI-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
   <img src="https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/AI-Ollama%20%7C%20Gemini-8A2BE2?style=for-the-badge" alt="AI integrations" />
 </p>
 
 <p>
-  <a href="https://github.com/adityaraj150107-star/SCMS-AI">Repository</a> ·
-  <a href="#-getting-started">Get Started</a> ·
-  <a href="#-project-architecture">Architecture</a> ·
+  <a href="#-overview">Overview</a> ·
+  <a href="#-project-structure">Project Structure</a> ·
+  <a href="#-installation--setup">Installation</a> ·
+  <a href="#-run-the-project">Run Project</a> ·
   <a href="#-author">Author</a>
 </p>
 
@@ -23,156 +25,264 @@
 
 ---
 
-## ✨ Overview
+## 📌 Overview
 
-**SCMS-AI** is a college management project built to bring common academic and administrative workflows into one application. It combines a **Flask web interface**, a **FastAPI REST backend**, **SQLite persistence**, and an **AI chat assistant** that can connect to a local Ollama model or an optional Gemini API.
+**SCMS-AI (Smart College Management System)** is a local-development college management project that brings academic and administrative workflows into one application. It combines a **Flask web interface**, a **FastAPI REST API**, **SQLite persistence**, role-based access, and an AI chat agent.
 
-The project is intended for local development, learning, and demonstration. It is not presented as a production-certified student information system.
+The AI assistant can connect to a local **Ollama** model or an optional **Gemini API**. The project is designed for learning, development, and demonstration.
 
-## 🚀 Key Features
+## ✨ Key Features
 
-| Area | What it includes |
+| Module | Features |
 |---|---|
-| 🔐 Authentication | Sign-in, student/faculty registration, OTP verification, and role-aware access |
-| 🎭 User roles | Student, Faculty, and Main Admin experiences |
-| 📚 Academic workflows | Courses, semesters, subjects, enrollment, attendance, marks, assignments, submissions, and timetable APIs/UI |
-| 📢 Communication | Notices, role-targeted notifications, and configurable email/SMS delivery |
-| 🤖 AI assistant | Per-user chat history, quick prompts, optional voice input/output, and local Ollama or optional Gemini integration |
-| 📎 File support | PDF, DOCX, and TXT uploads plus image preview; image OCR requires optional Tesseract |
-| 📱 Responsive interface | Sidebar navigation, animated panels, mobile layouts, and dashboard counters |
+| 🔐 Authentication | Sign in, student/faculty signup, OTP verification, and account switching by signing in to another account |
+| 👥 Role-based access | Separate Student, Faculty, and Main Admin experiences |
+| 📚 Academic management | Courses, semesters, subjects, enrollment, attendance, marks, assignments, submissions, and timetable |
+| 📢 Communication | Notices, role-targeted notifications, email OTP, and optional SMS |
+| 🤖 AI assistant | Per-user chat history, quick prompts, optional voice input/output, and Ollama/Gemini integration |
+| 📎 File support | PDF, DOCX, and TXT uploads; image preview; optional Tesseract OCR for image text extraction |
 | 🛠️ Administration | User creation, role updates, and account activation/deactivation |
+| 📱 Responsive UI | Sidebar navigation, animated panels, mobile layouts, and dashboard counters |
 
 ## 🧰 Tech Stack
 
-- **Frontend:** Flask web UI, HTML/CSS/JavaScript
-- **Backend API:** FastAPI
+- **Frontend:** Flask, HTML, CSS, JavaScript
+- **Backend:** FastAPI, REST API
 - **Database:** SQLite
-- **AI options:** Ollama (local) or optional Gemini API
-- **Notifications:** SMTP email; optional Twilio SMS
-- **Development:** Python 3.11+, VS Code, PowerShell
+- **AI:** Ollama (local model) or optional Gemini API
+- **Email:** SMTP
+- **SMS:** Optional Twilio integration
+- **Language:** Python 3.11+
 
-## 🏁 Getting Started
+## 🗂️ Project Structure
 
-### Prerequisites
+The main source-code layout in this repository is:
+
+```text
+SCMS-AI/
+│
+├── app.py                         # Flask application entry point
+├── README.md                      # Main project documentation
+├── scms_ai.db                     # SQLite database (created/used by the app)
+│
+├── backend/
+│   ├── __init__.py
+│   ├── main.py                    # FastAPI application entry point
+│   ├── config.py                  # Application configuration
+│   ├── database.py                # SQLite database setup and access
+│   ├── security.py                # Authentication/security helpers
+│   ├── services.py                # Shared service and integration logic
+│   ├── requirements.txt           # Python dependencies
+│   ├── .env.example               # Environment-variable template
+│   ├── .gitignore
+│   ├── README.md                  # Backend notes
+│   │
+│   └── routes/
+│       ├── __init__.py
+│       ├── academic.py            # Academic routes
+│       ├── admin.py               # Main Admin routes
+│       ├── ai.py                  # AI chat routes
+│       ├── auth.py                # Authentication and OTP routes
+│       ├── notifications.py       # Notification routes
+│       └── student.py             # Student routes
+│
+└── frontend/
+    ├── static/
+    │   ├── app.js                 # Frontend interactions
+    │   ├── style.css              # UI styling and responsive layout
+    │   └── campus-hero.png        # Dashboard/landing visual
+    │
+    └── templates/
+        ├── index.html             # Main/login page
+        ├── dashboard.html         # Dashboard interface
+        ├── signup.html            # Signup page
+        └── verify.html            # OTP verification page
+```
+
+> **Note:** Local environment folders, Python cache files, and machine-specific files are not part of the source-code structure shown above. Keep your local `.env` file and virtual environment private.
+
+## 💻 Requirements
 
 - Python **3.11 or newer**
-- Git and VS Code recommended
-- Ollama only if you want to run the local AI model
-- SMTP/Twilio credentials only if you want real email/SMS delivery
+- Windows and VS Code recommended
+- Git (recommended)
+- [Ollama](https://ollama.com) installed for local AI (optional when using Gemini)
+- SMTP credentials for real email OTP delivery
+- Twilio credentials for real SMS delivery (optional)
 
-### 1. Create and activate a virtual environment
+## 🚀 Installation & Setup
 
-Open PowerShell in the project folder:
+### 1. Download the project
+
+Clone the repository and open the project folder in VS Code:
+
+```powershell
+git clone https://github.com/adityaraj150107-star/SCMS-AI.git
+cd SCMS-AI
+code .
+```
+
+Or download the repository ZIP and extract it.
+
+### 2. Create and activate a virtual environment
+
+Open a PowerShell terminal in the project root:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r backend\requirements.txt
 ```
 
-### 2. Configure environment variables
+If PowerShell blocks activation, run this command in the current terminal and try activation again:
 
-Copy the example configuration file:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Configure environment variables
+
+Create your local environment file from the example:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
 ```
 
-Open `backend\.env` and configure the required settings, including strong values for:
+Open `backend\.env` and set your own strong values for:
 
 - `FLASK_SECRET_KEY`
 - `JWT_SECRET`
 - `BOOTSTRAP_ADMIN_EMAIL`
 - `BOOTSTRAP_ADMIN_PASSWORD`
 
-Set up only the integrations you plan to use. **Never commit real API keys, passwords, tokens, or populated `.env` files to GitHub.**
+Do not publish real passwords, API keys, tokens, SMTP credentials, or populated `.env` files.
 
-### 3. Optional: set up local AI with Ollama
+### 4. Set up the local AI model (Ollama)
 
-Install [Ollama](https://ollama.com), then download the configured model:
+Install Ollama from [ollama.com](https://ollama.com). Download the model used by the project:
 
 ```powershell
 ollama pull llama3.2
 ```
 
-Ollama usually runs in the background. If required, start it in a separate terminal with `ollama serve`. If you prefer Gemini, configure its API key using your local environment settings instead.
+The model download is required only when you use local Ollama AI. If you choose Gemini instead, configure the relevant Gemini API key in your local environment settings.
 
-### 4. Start the FastAPI backend
+## ▶️ Run the Project
 
-In terminal 1, from the project root:
+Start the application using **three separate VS Code terminals**. Run all commands from the project root, with the virtual environment activated in the terminals that run Python.
+
+### Terminal 1 — Start Ollama
+
+Run this first for local AI:
+
+```powershell
+ollama serve
+```
+
+Keep this terminal running while using the local Ollama assistant. If Ollama is already running as a Windows background service, it may already be listening; in that case, do not start a second server process.
+
+### Terminal 2 — Start the FastAPI backend
 
 ```powershell
 python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### 5. Start the Flask web interface
+Keep this terminal running.
 
-In terminal 2, activate the same virtual environment and run:
+### Terminal 3 — Start the Flask web UI
 
 ```powershell
 py app.py
 ```
 
-### 6. Open the application
+Keep this terminal running.
 
-| Service | Local URL |
+### 🌐 Open in your browser
+
+| Application | URL |
 |---|---|
-| Flask web interface | [http://127.0.0.1:5000](http://127.0.0.1:5000) |
-| FastAPI interactive docs | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+| Flask Web Interface | http://127.0.0.1:5000 |
+| FastAPI API Documentation | http://127.0.0.1:8000/docs |
+| FastAPI ReDoc | http://127.0.0.1:8000/redoc |
 
-> **First login:** The Main Admin account is bootstrapped using `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` when the database is initialized. Use the values you configured locally.
+> **Using Gemini instead of Ollama?** Configure the Gemini API key as required by your local application settings. The Ollama terminal is not needed when the application is configured to use Gemini.
 
-## 🏗️ Project Architecture
+## 🔑 First Login
 
-```mermaid
-flowchart TD
-    U["Student / Faculty / Main Admin"] --> UI["Flask Web UI"]
-    UI --> API["FastAPI REST API"]
-    API --> AUTH["Authentication & Role Checks"]
-    AUTH --> DB[("SQLite Database")]
-    API --> AC["Academic Workflows"]
-    AC --> DB
-    API --> AI["AI Chat Assistant"]
-    AI --> OL["Local Ollama Model"]
-    AI -. "Optional" .-> GM["Gemini API"]
-    API --> N["Notifications"]
-    N --> SMTP["SMTP Email"]
-    N -. "Optional" .-> TW["Twilio SMS"]
-```
+The **Main Admin** account is created from `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` in `backend/.env` when the database is initialized for the first time.
 
-## ⚙️ Optional Integrations
+1. Configure the bootstrap admin email and password in your local environment file.
+2. Start the FastAPI backend.
+3. Open the Flask web interface.
+4. Sign in using the configured Main Admin credentials.
 
-### Email OTP
+The SQLite database file defaults to `scms_ai.db` in the directory from which the FastAPI command is launched (normally the project root).
 
-Configure the SMTP settings in your local environment file, such as `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM`. Gmail typically requires an **App Password**, not your normal account password.
+## ✉️ OTP, Email & SMS Configuration
+
+### Email OTP (SMTP)
+
+Configure these variables in `backend/.env` for real email delivery:
+
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASSWORD`
+- `SMTP_FROM`
+
+Gmail generally requires an **App Password**. Do not use or publish your normal Gmail password.
 
 ### Development OTP fallback
 
-`DEV_SHOW_OTP=true` may expose an OTP in the API response when email delivery fails, for local testing only. Disable it before sharing or deploying the application:
+`DEV_SHOW_OTP=true` allows local development to return an OTP in the API response message if SMTP delivery fails.
+
+Use this only for local testing. Set it to false before sharing or deploying the application:
 
 ```env
 DEV_SHOW_OTP=false
 ```
 
-### SMS
+### Optional SMS (Twilio)
 
-Twilio SMS requires valid `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` values, plus a recipient number with country code. A queued or failed notification does not guarantee delivery.
+Configure the following values to enable SMS delivery:
 
-## 🔒 Security Notes
+- `TWILIO_ACCOUNT_SID`
+- `TWILIO_AUTH_TOKEN`
+- `TWILIO_FROM_NUMBER`
 
-- Keep `.env`, API keys, SMTP passwords, tokens, and private credentials out of commits.
-- Use a strong, unique secret for each environment.
-- Do not use real student data in an unreviewed demo installation.
-- Before internet-facing or institutional use, review HTTPS, CSRF protection, session/token handling, authorization rules, rate limiting, backups, logging, and data retention.
-- Configure and test email/SMS providers separately; the application cannot guarantee external delivery.
+Recipient phone numbers must include the country code. SMS is not sent unless valid Twilio credentials and recipient numbers are configured.
 
-## 📌 Current Scope & Limitations
+Delivery attempts and statuses are recorded in the notifications table. A queued or failed notification is not proof that a provider delivered the message.
 
-- This is a local-development and demonstration project, not a certified production ERP.
-- OTP and SMS delivery depend on external provider configuration.
-- AI chat does not directly make official academic-record changes; use the relevant application workflows.
-- Image preview is available, but full vision-model reasoning is not included in the current chat API. Image text extraction requires optional Tesseract.
-- Faculty/admin permissions should be reviewed and adapted to the requirements of the institution before real-world use.
+## 🧠 AI Assistant Notes
+
+- The assistant can use a local Ollama model or an optional Gemini API.
+- Chat history is saved per user.
+- Quick prompts and optional voice input/output are supported.
+- PDF, DOCX, and TXT uploads are supported.
+- Image preview is available. Image text extraction requires optional Tesseract to be installed on the machine.
+- The AI assistant does not automatically modify official academic records. Use the relevant forms and APIs for official changes.
+- Full vision-model image reasoning is not included in the current chat API.
+
+## 🔒 Security & Important Limitations
+
+SCMS-AI is a **functional local project foundation**, not a certified production ERP.
+
+Before using real student data or exposing the application to the internet, carry out a security and deployment review. Important work includes:
+
+- HTTPS and secure deployment configuration
+- CSRF protection
+- Stronger session and token management
+- Institution-specific authorization and permission rules
+- Rate limiting and input validation
+- Database backups and recovery testing
+- Audit logs and data-retention policies
+- Secure handling of environment variables and third-party credentials
+- Testing of email and SMS provider delivery
+
+OTP/email/SMS delivery depends on valid provider configuration. Faculty and Admin workflows are intended for local demonstration and require institution-specific permissions and testing.
 
 ## 👨‍💻 Author
 
@@ -183,12 +293,12 @@ Twilio SMS requires valid `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO
 [![GitHub](https://img.shields.io/badge/GitHub-adityaraj150107--star-181717?style=for-the-badge&logo=github)](https://github.com/adityaraj150107-star)
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-FFB000?style=for-the-badge&logo=googlechrome&logoColor=black)](https://adityaraj150107-star.github.io/Aditya_Raj_Portfolio/)
 
-*Built as a college project to explore web development, APIs, database-backed workflows, and AI integration.*
+*Built to explore full-stack development, REST APIs, database-backed academic workflows, and AI integration.*
 
 </div>
 
 ---
 
 <div align="center">
-  <sub>If you find this project useful for learning, feel free to explore the code and adapt it for your own practice.</sub>
+  <sub>⭐ If you find this project useful for learning, feel free to explore and adapt it for your own practice.</sub>
 </div>
