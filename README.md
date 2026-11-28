@@ -101,6 +101,36 @@ SCMS-AI/
 
 > **Note:** Local environment folders, Python cache files, and machine-specific files are not part of the source-code structure shown above. Keep your local `.env` file and virtual environment private.
 
+## 🖼️ Project Screenshots
+
+> Screenshots will be added here. The spaces below are reserved for the actual application images. When you share the images, they can be placed in the matching slots without changing the rest of the README.
+
+### 1. Login & Authentication
+<!-- Add image here: ![Login and Authentication](docs/screenshots/login-authentication.png) -->
+**Screenshot placeholder — Login & Authentication**
+
+### 2. Student Dashboard
+<!-- Add image here: ![Student Dashboard](docs/screenshots/student-dashboard.png) -->
+**Screenshot placeholder — Student Dashboard**
+
+### 3. Faculty Dashboard
+<!-- Add image here: ![Faculty Dashboard](docs/screenshots/faculty-dashboard.png) -->
+**Screenshot placeholder — Faculty Dashboard**
+
+### 4. Main Admin Dashboard
+<!-- Add image here: ![Main Admin Dashboard](docs/screenshots/admin-dashboard.png) -->
+**Screenshot placeholder — Main Admin Dashboard**
+
+### 5. AI Chat Assistant
+<!-- Add image here: ![AI Chat Assistant](docs/screenshots/ai-chat-assistant.png) -->
+**Screenshot placeholder — AI Chat Assistant**
+
+### 6. API Documentation
+<!-- Add image here: ![FastAPI Documentation](docs/screenshots/fastapi-docs.png) -->
+**Screenshot placeholder — FastAPI Documentation**
+
+---
+
 ## 💻 Requirements
 
 - Python **3.11 or newer**
