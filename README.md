@@ -1,25 +1,58 @@
+<div align="center">
+
 # 🎓 Smart College Management System (SCMS-AI)
+### AI-Powered College Administration & Academic Management Platform
+
+**A unified college management platform for students, faculty, and administrators — with academic workflows, role-based dashboards, notifications, and an integrated AI assistant.**
+
+<p>
+  <a href="https://github.com/adityaraj150107-star/SCMS-AI">
+    <img src="https://img.shields.io/badge/Project-SCMS--AI-6C5CE7?style=for-the-badge&logo=github&logoColor=white" alt="SCMS-AI">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-Web%20UI-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Ollama-Local%20AI-222222?style=for-the-badge" alt="Ollama">
+  <img src="https://img.shields.io/badge/Gemini-Cloud%20AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini">
+</p>
+
+</div>
 
 An AI-powered **Smart College Management System** designed to manage academic activities, student and faculty workflows, administration, and AI-assisted support through a single platform.
 
 The project combines a **Flask web interface, FastAPI REST API, SQLite database, and AI integration** to provide role-based functionality for students, faculty members, and administrators. The AI assistant can use a local language model through **Ollama** or the optional **Google Gemini API**.
 
-## 🖥️ Project GUI
+## 🖥️ Application Screenshots
 
-Add screenshots of your actual SCMS-AI application in this section.
+The screenshots below show the actual SCMS-AI application interface. Each screen is displayed directly from the repository in a clean, bordered gallery layout.
 
-<!-- Replace these examples with image links after uploading screenshots to the repository. -->
-<!--
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Overview Dashboard</strong><br><br>
+      <img src="https://raw.githubusercontent.com/adityaraj150107-star/SCMS-AI/main/docs/screenshot/Overview_Dashboard.png" alt="SCMS-AI Overview Dashboard" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <strong>Notice Dashboard</strong><br><br>
+      <img src="https://raw.githubusercontent.com/adityaraj150107-star/SCMS-AI/main/docs/screenshot/Notice_Dashboard.png" alt="SCMS-AI Notice Dashboard" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Assignments, Timetables & Notifications</strong><br><br>
+      <img src="https://raw.githubusercontent.com/adityaraj150107-star/SCMS-AI/main/docs/screenshot/Assignment_Timetables_Notification.png" alt="SCMS-AI Assignments Timetables and Notifications" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <strong>SCMS-AI Assistant</strong><br><br>
+      <img src="https://raw.githubusercontent.com/adityaraj150107-star/SCMS-AI/main/docs/screenshot/SCMS_AI_Agents.png" alt="SCMS-AI Assistant Interface" width="100%">
+    </td>
+  </tr>
+</table>
+
 <p align="center">
-  <img width="90%" alt="SCMS-AI Login Page" src="YOUR_LOGIN_SCREENSHOT_URL" />
-  <br><em>SCMS-AI Login Page</em>
+  <sub>SCMS-AI — Student, Faculty, Administration and AI-powered academic workspace</sub>
 </p>
-
-<p align="center">
-  <img width="90%" alt="SCMS-AI Dashboard" src="YOUR_DASHBOARD_SCREENSHOT_URL" />
-  <br><em>SCMS-AI Dashboard</em>
-</p>
--->
 
 ## 🚀 Features
 
